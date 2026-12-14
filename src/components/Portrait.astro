@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../profile.jpg';
+import { site } from '../content/site';
+
+interface Props {
+  /** The width the portrait is shown at, as an HTML `sizes` value. */
+  sizes: string;
+}
+
+const { sizes } = Astro.props;
+---
+
+<Image
+  src={portrait}
+  alt={`Portrait of ${site.president}`}
+  widths={[400, 640, 960]}
+  sizes={sizes}
+  loading="eager"
+/>
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+</style>

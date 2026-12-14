@@ -21,7 +21,7 @@ npm run dev        # http://localhost:4321/qcap/
 ## Editing the site
 
 - **Copy:** every page's text is in `src/content/`, one file per page. The name, location, email address, navigation and headline figures are in `src/content/site.ts`.
-- **Portrait:** the Contact page uses `profile.jpg` in the project root. Replace that file to change the picture.
+- **Portrait:** the Leadership and Contact pages use `profile.jpg` in the project root. Replace that file to change the picture.
 - **Colors and type:** `src/styles/global.css`.
 - **Line artwork:** `src/components/art/elevations.ts` draws the buildings. They are generic building types, not real properties.
 - **Links:** pass internal paths through `href()` from `src/lib/href.ts`, so they work under `/qcap` and on a custom domain.

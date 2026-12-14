@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import portrait from '../../profile.jpg';
+import Portrait from '../components/Portrait.astro';
 import { meta } from '../content/contact';
 import { site } from '../content/site';
 import Base from '../layouts/Base.astro';
@@ -13,14 +12,8 @@ import Base from '../layouts/Base.astro';
         <h1>{site.president}</h1>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </div>
-      <Image
-        src={portrait}
-        alt={`Portrait of ${site.president}`}
-        widths={[400, 640, 960]}
-        sizes="(min-width: 1024px) 460px, (min-width: 768px) 45vw, 100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
+      {/* Stands on the line at the foot of the section, like the buildings elsewhere. */}
+      <Portrait sizes="(min-width: 1024px) 460px, (min-width: 768px) 45vw, 100vw" />
     </div>
   </section>
 </Base>
@@ -54,15 +47,6 @@ import Base from '../layouts/Base.astro';
 
   a:hover {
     color: var(--champagne);
-  }
-
-  /* Stands on the line at the foot of the section, like the buildings elsewhere. */
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
   }
 
   @media (min-width: 768px) {

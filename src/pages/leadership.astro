@@ -1,6 +1,7 @@
 ---
 import ArrowLink from '../components/ArrowLink.astro';
 import PageHero from '../components/PageHero.astro';
+import Portrait from '../components/Portrait.astro';
 import { hero, meta, president } from '../content/leadership';
 import Base from '../layouts/Base.astro';
 ---
@@ -13,6 +14,9 @@ import Base from '../layouts/Base.astro';
       <div>
         <h2>{president.name}</h2>
         <p class="role">{president.role}</p>
+        <div class="portrait">
+          <Portrait sizes="(min-width: 768px) 360px, 100vw" />
+        </div>
       </div>
       <div class="stack">
         {president.bio.map((paragraph, i) => <p class:list={{ lead: i === 0 }}>{paragraph}</p>)}
@@ -27,5 +31,15 @@ import Base from '../layouts/Base.astro';
     margin-top: 10px;
     color: var(--champagne-deep);
     font-weight: 550;
+  }
+
+  .portrait {
+    margin-top: 28px;
+  }
+
+  @media (min-width: 768px) {
+    .portrait {
+      max-width: 360px;
+    }
   }
 </style>

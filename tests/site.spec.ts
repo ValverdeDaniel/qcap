@@ -174,6 +174,14 @@ test('contact page shows only the portrait, name and email address', async ({ pa
   expect(await portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 });
 
+test('leadership page shows the portrait with the biography', async ({ page }) => {
+  await page.goto('leadership/');
+  const portrait = page.getByRole('main').getByRole('img', { name: 'Portrait of Nicholas Valverde' });
+  await expect(portrait).toBeVisible();
+  expect(await portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByText('President, Q Capital', { exact: true })).toBeVisible();
+});
+
 test('no page has a form', async ({ page }) => {
   for (const { path } of pages) {
     await page.goto(path);

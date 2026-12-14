@@ -7,13 +7,15 @@ interface Props {
 }
 
 const { section, sand = false } = Astro.props;
+const hasArt = Astro.slots.has('art');
 ---
 
-<section class:list={['section', { sand }]}>
+<section class:list={['section', { sand, 'has-art': hasArt }]}>
   <div class="container split">
     <div class="stack">
       <h2>{section.heading}</h2>
       {section.intro && <p>{section.intro}</p>}
+      <slot name="art" />
     </div>
     <ul>
       {section.items.map((item) => <li>{item}</li>)}
@@ -43,6 +45,12 @@ const { section, sand = false } = Astro.props;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 40px;
       border-top: 0;
+    }
+
+    /* Runs the list to the foot of the artwork beside it. */
+    .has-art ul {
+      grid-auto-rows: 1fr;
+      align-self: stretch;
     }
 
     li:nth-child(-n + 2) {

@@ -1,6 +1,7 @@
 ---
 import EntryRows from '../components/EntryRows.astro';
 import PageHero from '../components/PageHero.astro';
+import Tree from '../components/art/Tree.astro';
 import { hero, intro, meta, philosophy, principles } from '../content/about';
 import Base from '../layouts/Base.astro';
 ---
@@ -16,7 +17,10 @@ import Base from '../layouts/Base.astro';
 
   <section class="section sand">
     <div class="container split">
-      <h2>{philosophy.heading}</h2>
+      <div>
+        <h2>{philosophy.heading}</h2>
+        <Tree />
+      </div>
       <div class="stack">
         {philosophy.body.map((paragraph, i) => <p class:list={{ lead: i === 0 }}>{paragraph}</p>)}
       </div>

@@ -32,6 +32,8 @@
   /* Champagne is too pale for text on ivory; this shade is for text there. */
   --champagne-deep: #7d6538;
 
+  --error: #9c2f24;
+
   --rule-light: rgb(37 40 43 / 0.16);
   --rule-dark: rgb(248 245 239 / 0.18);
 
@@ -268,6 +270,28 @@ address {
   color: var(--navy-deep);
 }
 
+.button.quiet {
+  background: transparent;
+  color: var(--navy);
+}
+
+.button.quiet:hover {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.dark .button.quiet {
+  border-color: rgb(180 154 112 / 0.75);
+  background: transparent;
+  color: var(--ivory);
+}
+
+.dark .button.quiet:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--navy-deep);
+}
+
 /* Line artwork ---------------------------------------------------------- */
 
 .art {
@@ -275,6 +299,10 @@ address {
   --ground: var(--ivory);
   display: block;
   overflow: visible;
+}
+
+.sand .art {
+  --ground: var(--sand);
 }
 
 .dark .art {

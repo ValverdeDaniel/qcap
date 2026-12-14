@@ -1,0 +1,106 @@
+---
+// A tower going up: finished floors below, open frame above, and a crane.
+import { across, box, palm, repeat, scattered, up } from './draw';
+
+const width = 168;
+const storey = 20;
+const base = 34;
+const finished = 8;
+const framed = 4;
+const bays = 7;
+const bay = width / bays;
+const closedTop = base + finished * storey;
+const top = closedTop + framed * storey;
+
+const mass = [box(0, 0, width, closedTop), box(-10, 0, width + 20, base - 4), box(-14, base - 4, width + 28, 4)].join('');
+
+// Open floors: slabs and columns only, with the next lift of columns started.
+const frame = [
+  repeat(framed, (i) => box(-3, closedTop + (i + 1) * storey - 3, width + 6, 3)),
+  repeat(bays + 1, (i) => up(i * bay, closedTop, top - closedTop)),
+  repeat(bays + 1, (i) => up(i * bay, top, i < 5 ? 13 : 7)),
+].join('');
+
+const glazing = [
+  repeat(bays * 2 - 1, (i) => up((i + 1) * (bay / 2), base, closedTop - base)),
+  repeat(finished, (i) => across(0, base + i * storey, width)),
+  repeat(bays, (i) => up(i * bay + bay / 2, 0, base - 4)),
+].join('');
+
+const lit: string[] = [box(61, 1, 22, 24), box(85, 1, 22, 24)];
+for (let floor = 0; floor < finished; floor++) {
+  for (let window = 0; window < bays * 2; window++) {
+    if (scattered(floor + 2, window + 7, 0.16)) {
+      lit.push(box(window * (bay / 2) + 1, base + floor * storey + 1, bay / 2 - 2, storey - 2));
+    }
+  }
+}
+
+// Crane: a lattice mast with the jib reaching back over the building.
+const mastX = 226;
+const mastWidth = 14;
+const jibY = 346;
+const centre = mastX + mastWidth / 2;
+const jibLeft = -34;
+const tailRight = 306;
+const panel = 14;
+
+const mast = [
+  up(mastX, 0, jibY),
+  up(mastX + mastWidth, 0, jibY),
+  box(mastX - 12, 0, mastWidth + 24, 8),
+  box(mastX - 3, jibY - 2, mastWidth + 6, 18),
+].join('');
+const jib = [
+  across(jibLeft, jibY, tailRight - jibLeft),
+  `M${jibLeft} ${-jibY}L${jibLeft + 12} ${-(jibY + 11)}H${mastX}`,
+  // Ties from the head of the mast.
+  `M${centre - 5} ${-(jibY + 16)}L${centre} ${-(jibY + 50)}L${centre + 5} ${-(jibY + 16)}`,
+  `M${centre} ${-(jibY + 50)}L${jibLeft + 66} ${-(jibY + 11)}M${centre} ${-(jibY + 50)}L${mastX - 74} ${-(jibY + 11)}M${centre} ${-(jibY + 50)}L${tailRight - 8} ${-jibY}`,
+].join('');
+const counterweight = box(tailRight - 30, jibY - 22, 26, 22);
+const lattice = [
+  repeat(Math.floor((jibY - 22) / panel), (i) => {
+    const y = 8 + i * panel;
+    const [from, to] = i % 2 ? [mastX, mastX + mastWidth] : [mastX + mastWidth, mastX];
+    return `M${from} ${-y}L${to} ${-(y + panel)}`;
+  }),
+  repeat(17, (i) => {
+    const x = jibLeft + 12 + i * 14;
+    return `M${x} ${-(jibY + 11)}l7 11l7 -11`;
+  }),
+].join('');
+
+// A beam on its way up to the top floor.
+const hookX = 64;
+const load = [
+  box(hookX - 7, jibY - 6, 14, 6),
+  up(hookX, 320, jibY - 326),
+  `M${hookX} -320L${hookX - 28} -304M${hookX} -320L${hookX + 28} -304`,
+  box(hookX - 36, 298, 72, 6),
+].join('');
+---
+
+<svg class="art construction" viewBox="-60 -402 390 404" aria-hidden="true" focusable="false">
+  <path class="frame" d={frame}></path>
+  <path class="mass" d={mass}></path>
+  <path class="lit" d={lit.join('')}></path>
+  <path class="detail" d={glazing}></path>
+  <path class="detail" d={lattice}></path>
+  <path class="frame" d={mast + jib + load}></path>
+  <path class="mass" d={counterweight}></path>
+  <path class="detail palms" d={palm(278, 78) + palm(300, 56)}></path>
+  <path class="ground" d="M-60 0h390"></path>
+</svg>
+
+<style>
+  .construction {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+  }
+
+  .art .frame {
+    stroke-width: 1.2;
+  }
+</style>

@@ -9,9 +9,10 @@ interface Props {
 }
 
 const { heading, body, link } = Astro.props;
+const hasArt = Astro.slots.has('art');
 ---
 
-<section class="dark section">
+<section class:list={['dark section', { 'has-art': hasArt }]}>
   <div class="container split">
     <h2>{heading}</h2>
     <div class="stack">
@@ -19,11 +20,17 @@ const { heading, body, link } = Astro.props;
       <p class="action"><a class="button" href={href(link.path)}>{link.label}</a></p>
     </div>
   </div>
+  {/* Full-width artwork along the foot of the section. */}
+  <slot name="art" />
 </section>
 
 <style>
   .dark p:not(.action) {
     color: var(--mist);
+  }
+
+  .has-art {
+    padding-bottom: 0;
   }
 
   .action {

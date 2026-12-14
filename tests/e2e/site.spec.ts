@@ -10,7 +10,7 @@ const pages = [
   { path: 'private-investments/', title: 'Private Investments | Q Capital', h1: 'Investing in Exceptional Businesses and the People Behind Them.', nav: 'Private Investments' },
   { path: 'real-estate/', title: 'Real Estate | Q Capital', h1: 'Enduring Assets. Disciplined Ownership.', nav: 'Real Estate' },
   { path: 'leadership/', title: 'Leadership | Q Capital', h1: 'Experienced Leadership. A Shared Vision.', nav: 'Leadership' },
-  { path: 'contact/', title: 'Contact | Q Capital', h1: 'Nicholas Valverde', nav: 'Contact' },
+  { path: 'contact/', title: 'Contact | Q Capital', h1: 'Let’s Build Something Lasting.', nav: 'Contact' },
 ];
 
 function collectErrors(page: Page) {
@@ -164,14 +164,15 @@ test('motion is off when the visitor asks for less', async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
-test('contact page shows only the portrait, name and email address', async ({ page }) => {
+test('contact page shows the portrait, name and email address beside the form', async ({ page }) => {
   await page.goto('contact/');
   const main = page.getByRole('main');
-  await expect(main).toHaveText(/^\s*Nicholas Valverde\s*nv@qcappartners\.com\s*$/);
-  await expect(main.getByRole('link')).toHaveAttribute('href', 'mailto:nv@qcappartners.com');
   const portrait = main.getByRole('img', { name: 'Portrait of Nicholas Valverde' });
   await expect(portrait).toBeVisible();
   expect(await portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(main.getByRole('heading', { name: 'Nicholas Valverde' })).toBeVisible();
+  await expect(main.getByRole('link', { name: 'nv@qcappartners.com' })).toHaveAttribute('href', 'mailto:nv@qcappartners.com');
+  await expect(main.getByRole('button', { name: 'Open Email Draft' })).toBeVisible();
 });
 
 test('leadership page shows the portrait with the biography', async ({ page }) => {
@@ -182,18 +183,12 @@ test('leadership page shows the portrait with the biography', async ({ page }) =
   await expect(page.getByText('President, Q Capital', { exact: true })).toBeVisible();
 });
 
-test('no page has a form', async ({ page }) => {
-  for (const { path } of pages) {
-    await page.goto(path);
-    await expect(page.locator('form, input, textarea, select')).toHaveCount(0);
-  }
-});
-
 test('without scripting, the footer navigation and email address remain', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 375, height: 800 } });
   const page = await context.newPage();
   await page.goto('contact/');
   await expect(page.locator('[data-menu-toggle]')).toBeHidden();
+  await expect(page.locator('[data-inquiry-form]')).toBeHidden();
   await expect(page.getByRole('main').getByRole('link', { name: 'nv@qcappartners.com' })).toBeVisible();
   await expect(page.locator('footer nav a')).toHaveCount(5);
   await context.close();

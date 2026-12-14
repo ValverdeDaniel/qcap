@@ -1,0 +1,94 @@
+---
+// A suspension bridge at dusk, running the full width of the page.
+import { across, box, repeat, round, up } from './draw';
+
+const left = 540;
+const right = 1060;
+const deckY = 78;
+const towerTop = 268;
+const centre = (left + right) / 2;
+
+/** Height of the main cable at x. */
+const cableY = (x: number) => {
+  if (x >= left && x <= right) {
+    const t = (x - centre) / (right - centre);
+    return deckY + 22 + (towerTop - 12 - deckY - 22) * t * t;
+  }
+  // Side spans fall away to the deck at the anchorages.
+  const t = Math.max(0, 1 - (x < left ? left - x : x - right) / 400);
+  return deckY + 6 + (towerTop - 12 - deckY - 6) * t ** 1.55;
+};
+
+const trace = (from: number, to: number) => {
+  const points = [];
+  for (let x = from; x <= to; x += 10) points.push(`${x} ${round(-cableY(x))}`);
+  return `M${points.join('L')}`;
+};
+
+const cables = trace(140, left) + trace(left, right) + trace(right, 1460);
+
+const hangers: number[] = [];
+for (let x = 160; x <= 1440; x += 20) {
+  if (Math.abs(x - left) > 14 && Math.abs(x - right) > 14) hangers.push(x);
+}
+const suspenders = hangers.map((x) => up(x, deckY + 6, round(cableY(x) - deckY - 6))).join('');
+const lamps = hangers
+  .filter((_, i) => i % 2 === 0)
+  .map((x) => box(x - 1.8, cableY(x) - 1.8, 3.6, 3.6))
+  .join('');
+
+// Stepped towers: two legs with cross-members above and below the deck.
+const tower = (x: number) =>
+  [
+    box(x - 26, 0, 52, 20),
+    box(x - 20, 20, 13, towerTop - 34),
+    box(x + 7, 20, 13, towerTop - 34),
+    box(x - 23, towerTop - 14, 46, 8),
+    box(x - 12, towerTop - 6, 24, 8),
+    box(x - 7, 196, 14, 12),
+    box(x - 7, 138, 14, 12),
+    box(x - 7, 40, 14, 12),
+  ].join('');
+
+const deck = box(-400, deckY - 4, 2400, 10);
+const truss = repeat(150, (i) => `M${-400 + i * 16} ${-(deckY - 4)}l8 9l8 -9`) + across(-400, deckY - 13 + 18, 2400);
+const piers = [20, 140, 260, 380, 1220, 1340, 1460, 1580]
+  .map((x) => box(x - 5, 0, 10, deckY - 4) + box(x - 11, 0, 22, 8))
+  .join('');
+const water = [
+  [300, 8, 90],
+  [470, 15, 130],
+  [700, 10, 170],
+  [840, 18, 70],
+  [980, 12, 150],
+  [1200, 8, 110],
+]
+  .map(([x, y, length]) => `M${x} ${y}h${length}`)
+  .join('');
+---
+
+<svg class="art bridge" viewBox="0 -290 1600 312" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path class="mass" d={piers}></path>
+  <path class="detail" d={suspenders}></path>
+  <path class="cable" d={cables}></path>
+  <path class="mass" d={deck}></path>
+  <path class="detail" d={truss}></path>
+  <path class="mass" d={tower(left) + tower(right)}></path>
+  <path class="lit" d={lamps}></path>
+  <path class="ground" d="M-400 0h2400"></path>
+  <path class="detail" d={water}></path>
+</svg>
+
+<style>
+  /* Matches the drawing's proportions on wide screens; phones see the middle. */
+  .bridge {
+    width: 100%;
+    height: max(19.5vw, 190px);
+    margin-top: clamp(24px, 4vw, 56px);
+    overflow: hidden;
+  }
+
+  .art .cable {
+    stroke-width: 1.6;
+  }
+</style>

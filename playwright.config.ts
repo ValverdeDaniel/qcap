@@ -1,11 +1,12 @@
 import { defineConfig } from '@playwright/test';
 
-const port = 4321;
+// Not Astro's default port, so the tests can run while `npm run dev` is open.
+const port = 4330;
 
 // Runs against the production build, served under the same /qcap path as GitHub
 // Pages. Uses the locally installed Chrome, so no browser download is needed.
 export default defineConfig({
-  testDir: 'tests/e2e',
+  testDir: 'tests',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: 'list',

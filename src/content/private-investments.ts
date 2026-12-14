@@ -71,8 +71,5 @@ export const beyondCapital = {
     'Our involvement is tailored to the needs of each business. Where appropriate, we contribute experience and resources across strategic planning, mergers and acquisitions, business development, operational improvement, and capital allocation.',
     'We understand what it means to sit on both sides of a transaction. That perspective shapes how we work with founders, protect the legacy of the businesses we invest in, and approach future growth.',
   ],
-  link: {
-    label: 'Discuss an Investment Opportunity',
-    path: '/contact/?type=private-investment',
-  },
+  link: { label: 'Get in Touch', path: '/contact/' },
 };

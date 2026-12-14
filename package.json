@@ -10,8 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test": "playwright test"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
@@ -23,8 +22,7 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.0",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "typescript": "6.0.3"
   },
   "overrides": {
     "@astrojs/astro2tsx": {

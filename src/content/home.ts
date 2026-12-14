@@ -44,5 +44,5 @@ export const platforms = {
 export const partner = {
   heading: 'Partner With Us',
   body: 'We welcome opportunities to connect with business owners, entrepreneurs, and investment partners who share our long-term perspective.',
-  link: { label: 'Get in Touch', path: '/contact/' },
+  link: { label: 'Get in Touch', path: '/contact/#inquiry' },
 };

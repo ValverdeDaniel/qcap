@@ -4,7 +4,7 @@ import EntryRows from '../components/EntryRows.astro';
 import ListSection from '../components/ListSection.astro';
 import PageHero from '../components/PageHero.astro';
 import Bridge from '../components/art/Bridge.astro';
-import Construction from '../components/art/Construction.astro';
+import Hospital from '../components/art/Hospital.astro';
 import { approach, beyondCapital, hero, intro, meta, sectors } from '../content/private-investments';
 import Base from '../layouts/Base.astro';
 ---
@@ -20,7 +20,7 @@ import Base from '../layouts/Base.astro';
 
   <EntryRows heading={sectors.heading} items={sectors.items} />
   <ListSection section={approach} sand>
-    <Construction slot="art" />
+    <Hospital slot="art" />
   </ListSection>
   <ContactBand {...beyondCapital}>
     <Bridge slot="art" />

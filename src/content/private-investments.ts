@@ -73,6 +73,6 @@ export const beyondCapital = {
   ],
   link: {
     label: 'Discuss an Investment Opportunity',
-    path: '/contact/?type=private-investment',
+    path: '/contact/?type=private-investment#inquiry',
   },
 };

@@ -25,14 +25,32 @@ test.describe('inquiry type', () => {
     });
   }
 
-  test('investment pages link to the matching type', async ({ page }) => {
-    await page.goto('private-investments/');
-    await page.getByRole('link', { name: 'Discuss an Investment Opportunity' }).click();
-    await expect(page.getByLabel('Nature of Inquiry')).toHaveValue('private-investment');
-    await page.goto('real-estate/');
-    await page.getByRole('link', { name: 'Submit a Real Estate Opportunity' }).click();
-    await expect(page.getByLabel('Nature of Inquiry')).toHaveValue('real-estate');
-  });
+  const links = [
+    ['private-investments/', 'Discuss an Investment Opportunity', 'private-investment'],
+    ['real-estate/', 'Submit a Real Estate Opportunity', 'real-estate'],
+    ['./', 'Get in Touch', 'general'],
+    ['leadership/', 'Get in Touch', 'general'],
+  ];
+  for (const [from, name, expected] of links) {
+    for (const width of [1440, 375]) {
+      test(`"${name}" on ${from} opens at the form on a ${width}px screen`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(from);
+        await page.getByRole('main').getByRole('link', { name }).click();
+        await expect(page).toHaveURL(/\/contact\/.*#inquiry$/);
+        await expect(page.getByLabel('Nature of Inquiry')).toHaveValue(expected);
+
+        // The form's heading sits just below the fixed header.
+        const gap = () =>
+          page.evaluate(() => {
+            const heading = document.querySelector('#inquiry h2')!.getBoundingClientRect();
+            return heading.top - document.querySelector('[data-header]')!.getBoundingClientRect().bottom;
+          });
+        await expect.poll(gap).toBeGreaterThanOrEqual(0);
+        await expect.poll(gap).toBeLessThan(80);
+      });
+    }
+  }
 });
 
 test('errors are announced, linked to their fields, and keep what was typed', async ({ page }) => {

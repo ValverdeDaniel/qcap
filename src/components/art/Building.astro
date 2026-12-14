@@ -1,14 +1,15 @@
 ---
 import type { AssetClass } from '../../content/real-estate';
+import { businesses, type Business } from './businesses';
 import { elevations } from './elevations';
 
 interface Props {
-  type: AssetClass;
+  type: AssetClass | Business;
   x?: number;
 }
 
 const { type, x = 0 } = Astro.props;
-const { mass, detail, lit } = elevations[type];
+const { mass, detail, lit } = { ...elevations, ...businesses }[type];
 ---
 
 <g class="building" transform={`translate(${x} 0)`}>

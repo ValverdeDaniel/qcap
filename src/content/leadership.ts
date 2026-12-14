@@ -19,5 +19,5 @@ export const president = {
     'His experience includes strategic acquisitions, organic growth initiatives, and multiple successful investment exits collectively representing more than $1 billion in transaction value.',
     'In addition to his private investment activities, Nicholas oversees a diversified real estate portfolio valued in excess of $500 million.',
   ],
-  link: { label: 'Get in Touch', path: '/contact/' },
+  link: { label: 'Get in Touch', path: '/contact/#inquiry' },
 };

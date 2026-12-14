@@ -83,5 +83,5 @@ export const ownership = {
     'We believe that real estate performance is driven as much by ownership and execution as it is by acquisition.',
     'Our hands-on approach to asset management allows us to continually evaluate opportunities to improve operations, enhance properties, optimize capital structures, and maximize long-term value.',
   ],
-  link: { label: 'Submit a Real Estate Opportunity', path: '/contact/?type=real-estate' },
+  link: { label: 'Submit a Real Estate Opportunity', path: '/contact/?type=real-estate#inquiry' },
 };

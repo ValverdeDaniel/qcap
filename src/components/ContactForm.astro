@@ -11,7 +11,7 @@ const textFields = [
 ] as const;
 ---
 
-<div class="inquiry">
+<div class="inquiry" id="inquiry">
   <h2>{form.heading}</h2>
   <p class="note">{form.note}</p>
 
@@ -68,6 +68,11 @@ const textFields = [
 </div>
 
 <style>
+  /* Links across the site land here, just below the fixed header. */
+  .inquiry {
+    scroll-margin-top: 32px;
+  }
+
   .note {
     margin-top: 14px;
     color: var(--muted);

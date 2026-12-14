@@ -1,0 +1,20 @@
+---
+// A hospital, standing for the healthcare businesses Q Capital invests in.
+import Building from './Building.astro';
+import { palm } from './draw';
+---
+
+<svg class="art hospital" viewBox="-60 -372 410 374" aria-hidden="true" focusable="false">
+  <Building type="hospital" />
+  <path class="detail palms" d={palm(-48, 96) + palm(-30, 70)}></path>
+  <path class="ground" d="M-60 0h410"></path>
+</svg>
+
+<style>
+  .hospital {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin-top: 28px;
+  }
+</style>

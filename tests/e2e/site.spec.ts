@@ -104,7 +104,7 @@ test('home page shows both metrics and leads to the right pages', async ({ page 
     'Our Investments': '/qcap/#investments',
     'Learn More about Private Investments': '/qcap/private-investments/',
     'Learn More about Real Estate': '/qcap/real-estate/',
-    'Get in Touch': '/qcap/contact/',
+    'Get in Touch': '/qcap/contact/#inquiry',
   };
   for (const [name, href] of Object.entries(targets)) {
     await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);

@@ -1,0 +1,58 @@
+---
+// Titled entries as full-width ruled rows: title on the left, copy on the right.
+import type { Entry } from '../content/types';
+
+interface Props {
+  heading: string;
+  items: Entry[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <h2>{heading}</h2>
+    <div class="rows">
+      {
+        items.map(({ title, body }) => (
+          <div class="row">
+            <h3>{title}</h3>
+            <div class="stack">
+              {body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .rows {
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+
+  .row {
+    display: grid;
+    gap: 12px clamp(32px, 6vw, 96px);
+    padding-block: clamp(26px, 3.2vw, 44px);
+    border-top: 1px solid var(--rule-light);
+  }
+
+  .row:last-child {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    h3 {
+      max-width: 13em;
+    }
+  }
+</style>

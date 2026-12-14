@@ -1,0 +1,48 @@
+---
+// All five asset classes on one ground line, rising from house to tower.
+import type { AssetClass } from '../../content/real-estate';
+import Building from './Building.astro';
+import { palm } from './elevations';
+
+interface Props {
+  class?: string;
+  /** Draws the lines in once when the page loads. */
+  animated?: boolean;
+}
+
+const { class: className, animated = false } = Astro.props;
+
+const row: { type: AssetClass; x: number }[] = [
+  { type: 'residential', x: 30 },
+  { type: 'retail', x: 466 },
+  { type: 'multifamily', x: 864 },
+  { type: 'hospitality', x: 1104 },
+  { type: 'office', x: 1352 },
+];
+
+// Plain blocks further back, to give the row some depth.
+const distant = [
+  [770, 150, 92],
+  [836, 290, 74],
+  [1048, 250, 70],
+  [1076, 470, 62],
+  [1290, 330, 78],
+  [1508, 410, 84],
+]
+  .map(([x, h, w]) => `M${x} 0v${-h}h${w}v${h}z`)
+  .join('');
+
+const palms = [palm(418, 92), palm(441, 68), palm(836, 70)].join('');
+---
+
+<svg
+  class:list={['art', 'skyline', { animated }, className]}
+  viewBox="0 -680 1600 681"
+  preserveAspectRatio="xMaxYMax meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="distant" d={distant}></path>
+  {row.map(({ type, x }) => <Building type={type} x={x} />)}
+  <path class="detail palms" d={palms} pathLength="1"></path>
+</svg>

@@ -1,0 +1,32 @@
+---
+import type { Link } from '../content/types';
+import { href } from '../lib/href';
+
+interface Props {
+  heading: string;
+  body: string[];
+  link: Link;
+}
+
+const { heading, body, link } = Astro.props;
+---
+
+<section class="dark section">
+  <div class="container split">
+    <h2>{heading}</h2>
+    <div class="stack">
+      {body.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="action"><a class="button" href={href(link.path)}>{link.label}</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dark p:not(.action) {
+    color: var(--mist);
+  }
+
+  .action {
+    padding-top: 12px;
+  }
+</style>

@@ -1,0 +1,35 @@
+{
+  "name": "qcap",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/hanken-grotesk": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": {
+      "@emnapi/core": "2.0.0-beta.3",
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
+  }
+}

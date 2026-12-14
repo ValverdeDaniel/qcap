@@ -1,0 +1,248 @@
+---
+import { navigation } from '../content/site';
+import { href, isCurrent } from '../lib/href';
+import Wordmark from './Wordmark.astro';
+
+const { pathname } = Astro.url;
+---
+
+<div class="top-marker" data-top-marker></div>
+<header class="site-header dark" data-header>
+  <div class="container bar">
+    <Wordmark />
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span data-menu-label>Menu</span>
+      <svg viewBox="0 0 22 12" aria-hidden="true" focusable="false">
+        <path class="upper" d="M0 1.5h22"></path>
+        <path class="lower" d="M0 10.5h22"></path>
+      </svg>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        {
+          navigation.map(({ label, path }) => (
+            <li>
+              <a
+                class:list={{ cta: path === '/contact/' }}
+                href={href(path)}
+                aria-current={isCurrent(pathname, path) ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .top-marker {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 12px;
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  /* Every page opens on navy, so the header only needs an edge once scrolled. */
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    border-color: var(--rule-dark);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-right: -8px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .toggle svg {
+    width: 22px;
+    height: 12px;
+    overflow: visible;
+  }
+
+  .toggle path {
+    stroke: var(--champagne);
+    stroke-width: 1.5;
+    transform-origin: 50% 50%;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .is-open .upper {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+
+  .is-open .lower {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+
+  @media (max-width: 1023.98px) {
+    nav {
+      position: fixed;
+      inset: calc(var(--header) + 1px) 0 0;
+      overflow-y: auto;
+      padding: 16px var(--gutter) 40px;
+      background: var(--navy);
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 0.25s,
+        visibility 0.25s;
+    }
+
+    .is-open nav {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    nav li {
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      min-height: 72px;
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 300;
+    }
+
+    nav a[aria-current] {
+      color: var(--champagne);
+    }
+
+    /* Without scripting the menu can't open; the footer lists every page. */
+    @media (scripting: none) {
+      .toggle {
+        display: none;
+      }
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .toggle {
+      display: none;
+    }
+
+    ul {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    nav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.9688rem;
+      font-weight: 500;
+    }
+
+    nav a:not(.cta)::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 7px;
+      height: 1px;
+      background: var(--champagne);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.35s var(--ease);
+    }
+
+    nav a:not(.cta):hover::after,
+    nav a:not(.cta)[aria-current]::after {
+      transform: scaleX(1);
+    }
+
+    .cta {
+      padding: 0 22px;
+      border: 1px solid rgb(180 154 112 / 0.75);
+      border-radius: 2px;
+      transition:
+        background-color 0.25s,
+        color 0.25s;
+    }
+
+    .cta:hover,
+    .cta[aria-current] {
+      border-color: var(--champagne);
+      background: var(--champagne);
+      color: var(--navy-deep);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const label = header.querySelector<HTMLElement>('[data-menu-label]')!;
+  const nav = header.querySelector<HTMLElement>('nav')!;
+  const behind = document.querySelectorAll<HTMLElement>('main, footer, .skip-link');
+
+  function setOpen(open: boolean) {
+    header.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.classList.toggle('menu-open', open);
+    behind.forEach((element) => (element.inert = open));
+  }
+
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+  nav.addEventListener('click', (event) => {
+    if (isOpen() && (event.target as Element).closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  matchMedia('(min-width: 1024px)').addEventListener('change', () => {
+    if (isOpen()) setOpen(false);
+  });
+
+  new IntersectionObserver(([entry]) => {
+    header.classList.toggle('is-scrolled', !entry.isIntersecting);
+  }).observe(document.querySelector('[data-top-marker]')!);
+</script>

@@ -1,0 +1,103 @@
+---
+import { navigation, site } from '../content/site';
+import { href } from '../lib/href';
+import Wordmark from './Wordmark.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="dark">
+  <div class="container">
+    <div class="columns">
+      <div class="brand">
+        <Wordmark />
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          {
+            navigation.map(({ label, path }) => (
+              <li>
+                <a href={href(path)}>{label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <address>
+        <p>{site.location}</p>
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+    </div>
+    <p class="legal">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--navy-deep);
+    padding-block: clamp(48px, 6vw, 80px) 28px;
+  }
+
+  .columns {
+    display: grid;
+    gap: 36px clamp(32px, 6vw, 96px);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  nav a,
+  .email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mist);
+    transition: color 0.2s;
+  }
+
+  nav a:hover,
+  .email:hover {
+    color: var(--ivory);
+  }
+
+  address p {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .email {
+    color: var(--ivory);
+    text-decoration: underline;
+    text-decoration-color: var(--champagne);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .legal {
+    max-width: none;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 24px;
+    border-top: 1px solid var(--rule-dark);
+    color: var(--mist);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .columns {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    nav ul {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 48px;
+    }
+  }
+</style>

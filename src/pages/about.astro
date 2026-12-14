@@ -1,0 +1,27 @@
+---
+import EntryRows from '../components/EntryRows.astro';
+import PageHero from '../components/PageHero.astro';
+import { hero, intro, meta, philosophy, principles } from '../content/about';
+import Base from '../layouts/Base.astro';
+---
+
+<Base meta={meta}>
+  <PageHero heading={hero.heading} lead={hero.lead} art="residential" />
+
+  <section class="section">
+    <div class="container intro stack">
+      {intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="container split">
+      <h2>{philosophy.heading}</h2>
+      <div class="stack">
+        {philosophy.body.map((paragraph, i) => <p class:list={{ lead: i === 0 }}>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <EntryRows heading={principles.heading} items={principles.items} />
+</Base>

@@ -1,0 +1,103 @@
+---
+import { platforms } from '../content/home';
+import ArrowLink from './ArrowLink.astro';
+import Building from './art/Building.astro';
+import { palm } from './art/elevations';
+---
+
+<section class="section" id="investments">
+  <div class="container">
+    <h2>{platforms.heading}</h2>
+    <div class="panels">
+      {
+        platforms.items.map(({ id, title, body, link }) => (
+          <article class:list={['panel', id, { dark: id === 'private-investments' }]}>
+            <div class="copy">
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <ArrowLink path={link.path} label={link.label} context={`about ${title}`} />
+            </div>
+            {id === 'private-investments' ? (
+              <svg class="art" viewBox="-40 -290 560 291" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                <path class="distant" d="M22 0v-196h74v196zM96 0v-246h62v246zM352 0v-226h84v226zM436 0v-178h58v178z" />
+                <g transform="translate(6 0) scale(1.35)">
+                  <Building type="retail" />
+                </g>
+                <path class="ground" d="M-400 0h1400" />
+              </svg>
+            ) : (
+              <svg class="art" viewBox="-40 -290 560 291" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                <g transform="translate(6 0) scale(1.22)">
+                  <Building type="residential" />
+                </g>
+                <path class="detail palms" d={palm(486, 190) + palm(8, 136)} />
+                <path class="ground" d="M-400 0h1400" />
+              </svg>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  #investments {
+    scroll-margin-top: 36px;
+  }
+
+  .panels {
+    display: grid;
+    gap: 24px;
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .real-estate {
+    background: var(--sand);
+  }
+
+  .real-estate .art {
+    --ground: var(--sand);
+  }
+
+  .copy {
+    padding: clamp(28px, 3.6vw, 48px) clamp(24px, 3.6vw, 48px) 32px;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+    font-weight: 300;
+  }
+
+  p {
+    margin-block: 16px 14px;
+  }
+
+  .dark p {
+    color: var(--mist);
+  }
+
+  .art {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .art .distant {
+    fill: #182e47;
+  }
+
+  @media (min-width: 768px) {
+    .panels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

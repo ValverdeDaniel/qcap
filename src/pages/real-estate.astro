@@ -1,0 +1,77 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import ListSection from '../components/ListSection.astro';
+import PageHero from '../components/PageHero.astro';
+import Elevation from '../components/art/Elevation.astro';
+import { hero, intro, meta, ownership, portfolio, strategy } from '../content/real-estate';
+import Base from '../layouts/Base.astro';
+---
+
+<Base meta={meta}>
+  <PageHero heading={hero.heading} lead={hero.lead} art="skyline" />
+
+  <section class="section">
+    <div class="container intro stack">
+      {intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{portfolio.heading}</h2>
+      {
+        portfolio.items.map(({ id, title, body }) => (
+          <article>
+            <div class="picture">
+              <Elevation type={id} />
+            </div>
+            <div class="stack">
+              <h3>{title}</h3>
+              {body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <ListSection section={strategy} sand />
+  <ContactBand {...ownership} />
+</Base>
+
+<style>
+  article {
+    display: grid;
+    gap: 28px clamp(32px, 6vw, 96px);
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+
+  .picture {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    height: clamp(240px, 32vw, 400px);
+    padding: 28px 20px 0;
+    background: var(--white);
+  }
+
+  .picture :global(.art) {
+    --ground: var(--white);
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 768px) {
+    article {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    article:nth-of-type(even) .picture {
+      order: 1;
+    }
+  }
+</style>

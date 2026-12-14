@@ -1,0 +1,18 @@
+---
+import type { AssetClass } from '../../content/real-estate';
+import { elevations } from './elevations';
+
+interface Props {
+  type: AssetClass;
+  x?: number;
+}
+
+const { type, x = 0 } = Astro.props;
+const { mass, detail, lit } = elevations[type];
+---
+
+<g class="building" transform={`translate(${x} 0)`}>
+  <path class="mass" d={mass} pathLength="1"></path>
+  <path class="lit" d={lit}></path>
+  <path class="detail" d={detail} pathLength="1"></path>
+</g>

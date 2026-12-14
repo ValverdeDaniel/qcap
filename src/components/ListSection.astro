@@ -1,0 +1,52 @@
+---
+import type { ListSection } from '../content/types';
+
+interface Props {
+  section: ListSection;
+  sand?: boolean;
+}
+
+const { section, sand = false } = Astro.props;
+---
+
+<section class:list={['section', { sand }]}>
+  <div class="container split">
+    <div class="stack">
+      <h2>{section.heading}</h2>
+      {section.intro && <p>{section.intro}</p>}
+    </div>
+    <ul>
+      {section.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    align-self: start;
+    padding: 0;
+    border-top: 1px solid var(--rule-light);
+    list-style: none;
+  }
+
+  li {
+    padding-block: 18px;
+    border-bottom: 1px solid var(--rule-light);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 900px) {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+      border-top: 0;
+    }
+
+    li:nth-child(-n + 2) {
+      border-top: 1px solid var(--rule-light);
+    }
+  }
+</style>

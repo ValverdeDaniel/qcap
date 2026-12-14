@@ -1,0 +1,22 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import EntryRows from '../components/EntryRows.astro';
+import ListSection from '../components/ListSection.astro';
+import PageHero from '../components/PageHero.astro';
+import { approach, beyondCapital, hero, intro, meta, sectors } from '../content/private-investments';
+import Base from '../layouts/Base.astro';
+---
+
+<Base meta={meta}>
+  <PageHero heading={hero.heading} lead={hero.lead} art="office" />
+
+  <section class="section">
+    <div class="container intro stack">
+      {intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <EntryRows heading={sectors.heading} items={sectors.items} />
+  <ListSection section={approach} sand />
+  <ContactBand {...beyondCapital} />
+</Base>

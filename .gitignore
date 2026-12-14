@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-domain/
+.astro/
+test-results/
+playwright-report/
+.env
+.env.*
+.DS_Store
+
+# Internal planning document, not for the public repository
+Q_Capital_Developer_Spec.txt

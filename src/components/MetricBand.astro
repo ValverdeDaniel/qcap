@@ -1,0 +1,70 @@
+---
+import { metrics } from '../content/site';
+---
+
+<div class="band">
+  <dl class="container">
+    {
+      metrics.map(({ id, value, label }) => (
+        <div data-metric={id}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .band {
+    position: relative;
+    border-top: 1px solid var(--champagne);
+    background: var(--navy-deep);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-block: clamp(20px, 2.6vw, 34px);
+  }
+
+  dl > div + div {
+    padding-left: clamp(16px, 4vw, 56px);
+    border-left: 1px solid var(--rule-dark);
+  }
+
+  dd {
+    font-family: var(--serif);
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+
+  dt {
+    color: var(--mist);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 900px) {
+    dl > div {
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 28px;
+    }
+
+    dt {
+      max-width: 13em;
+    }
+  }
+</style>

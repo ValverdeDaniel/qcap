@@ -1,0 +1,425 @@
+/* System fonts scaled to the metrics of the web fonts, so text doesn't shift
+   when the web fonts finish loading. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 95.8%;
+  ascent-override: 77.2%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Hanken Fallback';
+  src: local('Arial');
+  size-adjust: 99.8%;
+  ascent-override: 100%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --navy: #102238;
+  --navy-deep: #0b192a;
+  --navy-raised: #1a3150;
+  --ivory: #f8f5ef;
+  --sand: #ece6da;
+  --white: #ffffff;
+  --charcoal: #25282b;
+  --muted: #5e6469;
+  --mist: #b9c0c9;
+  --champagne: #b49a70;
+  /* Champagne is too pale for text on ivory; this shade is for text there. */
+  --champagne-deep: #7d6538;
+  --error: #9c2f24;
+
+  --rule-light: rgb(37 40 43 / 0.16);
+  --rule-dark: rgb(248 245 239 / 0.18);
+
+  --serif: 'Newsreader Variable', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --sans: 'Hanken Grotesk Variable', 'Hanken Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --gutter: clamp(20px, 5vw, 64px);
+  --content: 1200px;
+  --section: clamp(56px, 8.5vw, 112px);
+  --header: 76px;
+
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--navy-deep);
+  scroll-padding-top: calc(var(--header) + 8px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+address {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+  font-weight: 350;
+}
+
+/* Balancing very short lines can split hyphenated words. */
+@media (max-width: 400px) {
+  h1,
+  h2,
+  h3 {
+    text-wrap: wrap;
+  }
+}
+
+p {
+  max-width: 66ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+address {
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--champagne-deep);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+.dark :focus-visible,
+.dark:focus-visible {
+  outline-color: var(--champagne);
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--navy-deep);
+}
+
+/* Layout ---------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* Neighbouring sections on the same background share one gap. */
+.section:not(.dark, .sand) + .section:not(.dark, .sand) {
+  padding-top: 0;
+}
+
+.dark {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.sand {
+  background: var(--sand);
+}
+
+.stack > * + * {
+  margin-top: 1.15em;
+}
+
+/* Heading on the left, content on the right. */
+.split {
+  display: grid;
+  gap: 28px clamp(32px, 6vw, 96px);
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* Links and buttons ----------------------------------------------------- */
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.arrow-link span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 3px;
+}
+
+.arrow-link svg {
+  flex: none;
+  width: 22px;
+  height: 10px;
+  color: var(--champagne-deep);
+  transition: transform 0.35s var(--ease);
+}
+
+.dark .arrow-link svg {
+  color: var(--champagne);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(6px);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 26px;
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  background: var(--navy);
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 550;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.button:hover {
+  background: var(--navy-raised);
+  border-color: var(--navy-raised);
+}
+
+.dark .button {
+  border-color: var(--ivory);
+  background: var(--ivory);
+  color: var(--navy);
+}
+
+.dark .button:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--navy-deep);
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--navy);
+}
+
+.button.quiet:hover {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.dark .button.quiet {
+  border-color: rgb(180 154 112 / 0.75);
+  background: transparent;
+  color: var(--ivory);
+}
+
+.dark .button.quiet:hover {
+  border-color: var(--champagne);
+  background: var(--champagne);
+  color: var(--navy-deep);
+}
+
+/* Line artwork ---------------------------------------------------------- */
+
+.art {
+  --ink: var(--navy);
+  --ground: var(--ivory);
+  display: block;
+  overflow: visible;
+}
+
+.dark .art {
+  --ink: var(--champagne);
+  --ground: var(--navy);
+}
+
+.art path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+
+.art .mass {
+  fill: var(--ground);
+  stroke-width: 1.3;
+}
+
+.art .detail {
+  stroke-opacity: 0.5;
+}
+
+.art .palms {
+  stroke-opacity: 0.85;
+}
+
+.art .lit {
+  fill: #dcbb80;
+  fill-opacity: 0.78;
+  stroke: none;
+}
+
+.art .ground {
+  stroke-width: 1.3;
+}
+
+.art .distant {
+  fill: #15293f;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
+
+  .skyline.animated .mass,
+  .skyline.animated .detail {
+    animation: draw 2.6s var(--ease) backwards;
+  }
+
+  .skyline.animated .lit {
+    animation: light 1.4s ease-out 1.9s backwards;
+  }
+
+  .skyline.animated .building:nth-of-type(2) path {
+    animation-delay: 0.12s;
+  }
+
+  .skyline.animated .building:nth-of-type(3) path {
+    animation-delay: 0.24s;
+  }
+
+  .skyline.animated .building:nth-of-type(4) path {
+    animation-delay: 0.36s;
+  }
+
+  .skyline.animated .building:nth-of-type(5) path {
+    animation-delay: 0.48s;
+  }
+
+  .skyline.animated .building .lit {
+    animation-delay: 2s;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes light {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Opening statement under an interior page hero. */
+.intro p {
+  max-width: 44em;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 350;
+  line-height: 1.5;
+}

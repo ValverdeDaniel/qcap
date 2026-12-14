@@ -1,0 +1,110 @@
+---
+import ArrowLink from '../components/ArrowLink.astro';
+import ContactBand from '../components/ContactBand.astro';
+import MetricBand from '../components/MetricBand.astro';
+import Platforms from '../components/Platforms.astro';
+import Skyline from '../components/art/Skyline.astro';
+import { hero, meta, partner, perspective } from '../content/home';
+import Base from '../layouts/Base.astro';
+---
+
+<Base meta={meta}>
+  <section class="hero dark">
+    <div class="stage">
+      <Skyline animated />
+      <div class="container copy">
+        <h1>{hero.heading.map((line) => <span>{line} </span>)}</h1>
+        <p class="lead">{hero.lead}</p>
+        <div class="links">
+          {hero.links.map(({ path, label }) => <ArrowLink path={path} label={label} />)}
+        </div>
+      </div>
+    </div>
+    <MetricBand />
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <h2>{perspective.heading}</h2>
+      <div class="stack">
+        {perspective.body.map((paragraph, i) => <p class:list={{ lead: i === 0 }}>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <Platforms />
+
+  <ContactBand heading={partner.heading} body={[partner.body]} link={partner.link} />
+</Base>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: clip;
+  }
+
+  .copy {
+    position: relative;
+    padding-top: calc(var(--header) + clamp(36px, 9vh, 120px));
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  /* Keeps each sentence of the headline on one line on small phones. */
+  @media (max-width: 400px) {
+    h1 {
+      font-size: 10vw;
+    }
+  }
+
+  .copy .lead {
+    max-width: 31em;
+    margin-top: 1.4em;
+    color: var(--mist);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+    margin-top: 24px;
+  }
+
+  /* Phones and tablets: the tall end of the row sits below the copy. */
+  .stage :global(.skyline) {
+    order: 1;
+    align-self: flex-end;
+    /* Fills the space left under the copy on tall screens. */
+    width: max(690px, min(130vw, 235svh - 1245px));
+    height: auto;
+    margin-top: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .stage :global(.skyline) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: min(86%, 42.5vw);
+      margin: 0;
+    }
+
+    .copy {
+      padding-bottom: clamp(140px, 22vh, 220px);
+    }
+  }
+</style>

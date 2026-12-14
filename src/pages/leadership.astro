@@ -1,0 +1,31 @@
+---
+import ArrowLink from '../components/ArrowLink.astro';
+import PageHero from '../components/PageHero.astro';
+import { hero, meta, president } from '../content/leadership';
+import Base from '../layouts/Base.astro';
+---
+
+<Base meta={meta}>
+  <PageHero heading={hero.heading} art="hospitality" />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>{president.name}</h2>
+        <p class="role">{president.role}</p>
+      </div>
+      <div class="stack">
+        {president.bio.map((paragraph, i) => <p class:list={{ lead: i === 0 }}>{paragraph}</p>)}
+        <ArrowLink path={president.link.path} label={president.link.label} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .role {
+    margin-top: 10px;
+    color: var(--champagne-deep);
+    font-weight: 550;
+  }
+</style>

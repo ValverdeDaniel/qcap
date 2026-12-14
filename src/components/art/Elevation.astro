@@ -1,0 +1,30 @@
+---
+// A single asset class standing on its own ground line. The ground runs well past
+// the drawing on both sides; the surrounding element crops it.
+import type { AssetClass } from '../../content/real-estate';
+import Building from './Building.astro';
+import { elevations, palm } from './elevations';
+
+interface Props {
+  type: AssetClass;
+}
+
+const { type } = Astro.props;
+const { width, height } = elevations[type];
+const side = 24;
+
+// Tall palms give the two low buildings some height against the sky.
+const palms: Partial<Record<AssetClass, string>> = {
+  residential: palm(26, 150) + palm(338, 204),
+  retail: palm(-20, 196) + palm(354, 158),
+};
+
+const top = palms[type] ? 230 : height + 8;
+const viewBox = `${-side} ${-top} ${width + side * 2} ${top + 1}`;
+---
+
+<svg class="art" viewBox={viewBox} preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+  <Building type={type} />
+  {palms[type] && <path class="detail palms" d={palms[type]}></path>}
+  <path class="ground" d="M-2000 0h5000"></path>
+</svg>

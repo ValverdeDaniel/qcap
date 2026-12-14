@@ -1,0 +1,120 @@
+---
+import type { AssetClass } from '../content/real-estate';
+import Elevation from './art/Elevation.astro';
+import Skyline from './art/Skyline.astro';
+
+interface Props {
+  heading: string[];
+  lead?: string;
+  art?: AssetClass | 'skyline';
+}
+
+const { heading, lead, art } = Astro.props;
+---
+
+<section class="dark hero">
+  <div class="container inner">
+    <div class="text">
+      <h1 class:list={{ sentences: heading.length > 1 }}>{heading.map((line) => <span>{line} </span>)}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    {
+      art && (
+        <div class:list={['picture', art]}>
+          {art === 'skyline' ? <Skyline /> : <Elevation type={art} />}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    overflow: clip;
+  }
+
+  /* The ground line for the artwork, drawn the full width of the page. */
+  .hero::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--champagne);
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    padding-top: calc(var(--header) + clamp(40px, 7vw, 96px));
+  }
+
+  .text {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding-bottom: clamp(40px, 7vw, 96px);
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .lead {
+    max-width: 34em;
+    margin-top: 1.4em;
+    color: var(--mist);
+  }
+
+  .picture {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 48px;
+      min-height: 480px;
+    }
+
+    .text {
+      align-self: end;
+    }
+
+    /* Keep each sentence on its own line; it may run past the text column. */
+    .sentences span {
+      white-space: nowrap;
+    }
+
+    .picture {
+      position: relative;
+      display: block;
+      width: clamp(300px, 31vw, 400px);
+    }
+
+    .picture :global(svg) {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      width: auto;
+      height: 350px;
+    }
+
+    .picture.residential :global(svg),
+    .picture.retail :global(svg) {
+      width: 100%;
+      height: auto;
+    }
+
+    .picture.office {
+      width: 240px;
+    }
+
+    .picture.office :global(svg) {
+      height: 600px;
+      bottom: -200px;
+    }
+
+    .picture.skyline :global(svg) {
+      height: min(27vw, 350px);
+    }
+  }
+</style>

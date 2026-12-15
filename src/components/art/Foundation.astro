@@ -1,0 +1,79 @@
+---
+// A classical building shown with its foundations: everything below the ground
+// line is drawn in section, with piles reaching down into the earth.
+import { across, box, repeat, round, up } from './draw';
+
+// Above ground -------------------------------------------------------------
+const columns = [-120, -72, -24, 24, 72, 120];
+const columnTop = 148;
+
+const wall = box(-138, 18, 276, columnTop - 18);
+const steps = [box(-160, 0, 320, 6), box(-152, 6, 304, 6), box(-144, 12, 288, 6)].join('');
+const shafts = columns.map((x) => box(x - 12, 18, 24, 6) + box(x - 9, 24, 18, 118) + box(x - 13, 142, 26, 6)).join('');
+const entablature = [box(-150, 148, 300, 10), box(-146, 158, 292, 16), box(-158, 174, 316, 7)].join('');
+const pediment = 'M-158 -181L0 -235L158 -181z';
+
+const facade = [
+  // Fluting on each column.
+  columns.map((x) => up(x - 4, 24, 118) + up(x + 4, 24, 118)).join(''),
+  // Triglyphs along the frieze.
+  repeat(13, (i) => up(-138 + i * 23, 160, 12) + up(-134 + i * 23, 160, 12)),
+  'M-138 -186L0 -228L138 -186z',
+  // Doorway and tall windows behind the colonnade.
+  box(-15, 18, 30, 76),
+  across(-15, 72, 30),
+  [-96, -48, 48, 96].map((x) => box(x - 9, 40, 18, 66) + across(x - 9, 73, 18)).join(''),
+].join('');
+
+const oculus = `M-11 -204a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z`;
+const lit = [box(-14, 19, 28, 52), box(-57, 74, 18, 31), box(39, 41, 18, 31), oculus].join('');
+
+// Below ground, in section -------------------------------------------------
+const depth = 128;
+const piles = [-150, -100, -50, 0, 50, 100, 150]
+  .map((x) => `M${x - 6} 26V${depth - 10}L${x} ${depth}L${x + 6} ${depth - 10}V26z`)
+  .join('');
+const raft = box(-170, -26, 340, 26);
+
+// Diagonal hatching for the earth, clipped to the area below the ground line.
+const left = -220;
+const right = 220;
+const hatch: string[] = [];
+for (let start = left - depth; start < right; start += 13) {
+  const x1 = Math.max(start, left);
+  const y1 = x1 - start;
+  const x2 = Math.min(start + depth, right);
+  const y2 = x2 - start;
+  if (x2 > x1) hatch.push(`M${round(x1)} ${round(y1)}L${round(x2)} ${round(y2)}`);
+}
+// A firmer stratum the piles reach down into.
+const stratum = `M${left} 98C-120 92 -60 104 0 98S120 92 ${right} 100`;
+---
+
+<svg class="art foundation" viewBox="-222 -246 444 378" aria-hidden="true" focusable="false">
+  <path class="earth" d={hatch.join('')}></path>
+  <path class="detail" d={stratum}></path>
+  <path class="mass" d={piles + raft}></path>
+  <path class="detail" d={repeat(6, (i) => up(-150 + i * 60, -26, 26))}></path>
+  <path class="mass" d={wall}></path>
+  <path class="lit" d={lit}></path>
+  <path class="detail" d={facade}></path>
+  <path class="mass" d={steps + shafts + entablature + pediment}></path>
+  <path class="detail" d={columns.map((x) => up(x - 4, 24, 118) + up(x + 4, 24, 118)).join('')}></path>
+  <path class="mass" d={'M-138 -186L0 -228L138 -186z'}></path>
+  <path class="lit" d={oculus}></path>
+  <path class="ground" d="M-222 0h444"></path>
+</svg>
+
+<style>
+  .foundation {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin-top: 32px;
+  }
+
+  .art .earth {
+    stroke-opacity: 0.22;
+  }
+</style>

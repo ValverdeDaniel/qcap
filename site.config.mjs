@@ -1,7 +1,11 @@
-// Where the site is served from. This is the only file to edit when moving to
-// the custom domain; see "Moving to the custom domain" in README.md.
+// Where the site is served from. The live site is https://qcappartners.com,
+// set as the custom domain in the repository's Settings > Pages.
 //
-// SITE_TARGET=domain builds the custom-domain version without editing this file.
+// `indexable` lets search engines list the site: it removes the noindex tag and
+// adds canonical URLs, a sitemap and structured data. Set it to false to ask
+// search engines to leave the site out.
+//
+// SITE_TARGET=github builds the old GitHub project address, served under /qcap.
 
 /** @typedef {{ origin: string, base: string, indexable: boolean }} Deployment */
 
@@ -13,14 +17,14 @@ const targets = {
     indexable: false,
   },
   domain: {
-    origin: 'https://www.qcappartners.com',
+    origin: 'https://qcappartners.com',
     base: '/',
     indexable: true,
   },
 };
 
 /** @type {'github' | 'domain'} */
-const active = 'github';
+const active = 'domain';
 
 const requested = process.env.SITE_TARGET ?? active;
 

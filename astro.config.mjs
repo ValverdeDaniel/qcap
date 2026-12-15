@@ -5,7 +5,6 @@ import { deployment } from './site.config.mjs';
 export default defineConfig({
   site: deployment.origin,
   base: deployment.base,
-  outDir: process.env.SITE_TARGET === 'domain' ? './dist-domain' : './dist',
   trailingSlash: 'always',
   integrations: deployment.indexable ? [sitemap()] : [],
   devToolbar: { enabled: false },

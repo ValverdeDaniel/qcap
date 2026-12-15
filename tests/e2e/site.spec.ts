@@ -2,8 +2,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { deployment } from '../../site.config.mjs';
 
-// Paths are relative to the /qcap/ base in playwright.config.ts.
+// The path the site is served under, with a trailing slash: "/" on the custom
+// domain. Page paths below are relative to it, as is baseURL in playwright.config.ts.
+const base = deployment.base.endsWith('/') ? deployment.base : `${deployment.base}/`;
+const live = (path: string) => new URL(`${base}${path}`.replace(/\.\/$/, ''), deployment.origin).href;
+
 const pages = [
   { path: './', title: 'Q Capital | Valverde Family Office', h1: 'Entrepreneurial Roots. Generational Capital.' },
   { path: 'about/', title: 'Our Firm | Q Capital', h1: 'Built by Entrepreneurs. Guided by Generations.', nav: 'Our Firm' },
@@ -29,7 +34,12 @@ for (const { path, title, h1, nav } of pages) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText(h1);
     await expect(page.locator('header [aria-current="page"]')).toHaveText(nav ? [nav] : []);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    if (deployment.indexable) {
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', live(path));
+    } else {
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    }
     // Includes content security policy violations.
     expect(errors).toEqual([]);
   });
@@ -77,10 +87,22 @@ test('every internal link and asset resolves', async ({ page, request }) => {
     urls.filter((url) => url.startsWith('http')).forEach((url) => seen.add(url));
   }
   for (const url of seen) {
-    expect(new URL(url).pathname, url).toMatch(/^\/qcap\//);
+    expect(new URL(url).pathname.startsWith(base), url).toBe(true);
     expect((await request.get(url, { maxRedirects: 0 })).status(), url).toBe(200);
   }
   expect((await request.get('og.png')).status()).toBe(200);
+});
+
+test('search engines get a sitemap of the six pages, or nothing to index', async ({ request }) => {
+  const robots = await (await request.get('robots.txt')).text();
+  if (!deployment.indexable) {
+    expect(robots).not.toContain('Sitemap');
+    return;
+  }
+  expect(robots).toContain(`Sitemap: ${live('sitemap-index.xml')}`);
+  const sitemap = await (await request.get('sitemap-0.xml')).text();
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url).sort();
+  expect(listed).toEqual(pages.map(({ path }) => live(path)).sort());
 });
 
 test('unknown addresses show the 404 page with ways back', async ({ page }) => {
@@ -88,7 +110,7 @@ test('unknown addresses show the 404 page with ways back', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('This page isn’t here.');
   await page.getByRole('link', { name: 'Go to the home page' }).click();
-  await expect(page).toHaveURL(/\/qcap\/$/);
+  expect(new URL(page.url()).pathname).toBe(base);
 });
 
 test('home page shows both metrics and leads to the right pages', async ({ page }) => {
@@ -100,11 +122,11 @@ test('home page shows both metrics and leads to the right pages', async ({ page 
 
   const main = page.getByRole('main');
   const targets = {
-    'Our Firm': '/qcap/about/',
-    'Our Investments': '/qcap/#investments',
-    'Learn More about Private Investments': '/qcap/private-investments/',
-    'Learn More about Real Estate': '/qcap/real-estate/',
-    'Get in Touch': '/qcap/contact/#inquiry',
+    'Our Firm': `${base}about/`,
+    'Our Investments': `${base}#investments`,
+    'Learn More about Private Investments': `${base}private-investments/`,
+    'Learn More about Real Estate': `${base}real-estate/`,
+    'Get in Touch': `${base}contact/#inquiry`,
   };
   for (const [name, href] of Object.entries(targets)) {
     await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);

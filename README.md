@@ -8,7 +8,7 @@ Requires Node 22.12 or later.
 
 ```sh
 npm install
-npm run dev        # http://localhost:4321/qcap/
+npm run dev        # http://localhost:4321/
 ```
 
 | Command           | What it does                                                                         |
@@ -25,7 +25,7 @@ npm run dev        # http://localhost:4321/qcap/
 - **Portrait:** the Leadership and Contact pages use `profile.jpg` in the project root. Replace that file to change the picture.
 - **Colors and type:** `src/styles/global.css`.
 - **Line artwork:** the drawings are code, in `src/components/art/`. They show generic scenes, not real properties.
-- **Links:** pass internal paths through `href()` from `src/lib/href.ts`, so they work under `/qcap` and on a custom domain.
+- **Links:** pass internal paths through `href()` from `src/lib/href.ts`, so they follow the base path set in `site.config.mjs`.
 
 ## Contact form
 
@@ -33,16 +33,17 @@ GitHub Pages can't process form submissions. The form checks the visitor's answe
 
 ## Deploying
 
-`.github/workflows/deploy.yml` type checks, tests, builds and publishes the site on every push to `main`. To switch it on, open the repository's **Settings > Pages** and set **Source** to **GitHub Actions**. The site is then public at <https://valverdedaniel.github.io/qcap/>.
+`.github/workflows/deploy.yml` type checks, tests, builds and publishes the site on every push to `main`. The live site is <https://qcappartners.com>.
 
-On that address every page carries a `noindex` tag, which asks search engines not to list it. This does not make the site private.
+## Domain
 
-## Moving to the custom domain
+The custom domain is set in the repository's **Settings > Pages**, and `site.config.mjs` builds the site for it. The DNS records are managed in the Microsoft 365 admin center:
 
-1. In `site.config.mjs`, change `active` to `'domain'`. This serves the site from the root path, removes `noindex`, and adds canonical URLs, a sitemap and structured data.
-2. Push to `main`.
-3. In **Settings > Pages**, enter `www.qcappartners.com` as the custom domain.
-4. At the DNS provider, point a `CNAME` record for `www` to `valverdedaniel.github.io`.
-5. Once the certificate is ready, turn on **Enforce HTTPS**.
+| Name  | Type  | Value                                                                  |
+| ----- | ----- | ---------------------------------------------------------------------- |
+| `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `www` | CNAME | `valverdedaniel.github.io`                                             |
 
-To preview that version first, run the build with `SITE_TARGET=domain`. It goes into `dist-domain/`.
+GitHub redirects `www.qcappartners.com` and the old `valverdedaniel.github.io/qcap/` address to `qcappartners.com`. Leave the Microsoft 365 email records (MX, SPF and the others) as they are.
+
+Search engines may list the site. To ask them not to, set `indexable` to `false` in `site.config.mjs` and push.

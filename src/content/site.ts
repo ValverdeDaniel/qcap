@@ -4,7 +4,7 @@ export const site = {
   name: 'Q Capital',
   descriptor: 'Valverde Family Office',
   location: 'Miami, Florida',
-  email: 'nv@qcappartners.com',
+  email: 'info@qcappartners.com',
   president: 'Nicholas Valverde',
 };
 

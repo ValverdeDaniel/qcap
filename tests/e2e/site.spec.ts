@@ -193,7 +193,7 @@ test('contact page shows the portrait, name and email address beside the form', 
   await expect(portrait).toBeVisible();
   expect(await portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(main.getByRole('heading', { name: 'Nicholas Valverde' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'nv@qcappartners.com' })).toHaveAttribute('href', 'mailto:nv@qcappartners.com');
+  await expect(main.getByRole('link', { name: 'info@qcappartners.com' })).toHaveAttribute('href', 'mailto:info@qcappartners.com');
   await expect(main.getByRole('button', { name: 'Open Email Draft' })).toBeVisible();
 });
 
@@ -211,7 +211,7 @@ test('without scripting, the footer navigation and email address remain', async 
   await page.goto('contact/');
   await expect(page.locator('[data-menu-toggle]')).toBeHidden();
   await expect(page.locator('[data-inquiry-form]')).toBeHidden();
-  await expect(page.getByRole('main').getByRole('link', { name: 'nv@qcappartners.com' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'info@qcappartners.com' })).toBeVisible();
   await expect(page.locator('footer nav a')).toHaveCount(5);
   await context.close();
 });
@@ -225,6 +225,6 @@ test('built pages contain no other email address', () => {
   for (const file of html) {
     const source = readFileSync(join(dist, file), 'utf8');
     const addresses = new Set(source.match(/[\w.+-]+@[\w-]+\.[\w.-]*\w/g) ?? []);
-    expect([...addresses], file).toEqual(['nv@qcappartners.com']);
+    expect([...addresses], file).toEqual(['info@qcappartners.com']);
   }
 });

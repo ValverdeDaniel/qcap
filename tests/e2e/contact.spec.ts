@@ -91,7 +91,7 @@ test('a valid inquiry prepares a complete draft and never claims it was sent', a
   await expect(ready).not.toContainText(/has been (sent|received)|thank you/i);
 
   const link = new URL((await ready.locator('[data-draft-link]').getAttribute('href'))!);
-  expect(link.protocol + link.pathname).toBe('mailto:nv@qcappartners.com');
+  expect(link.protocol + link.pathname).toBe('mailto:info@qcappartners.com');
   expect(link.searchParams.get('subject')).toBe('Real Estate inquiry from José Ellis');
   expect(link.searchParams.get('body')).toContain('Terms & timing:\r\nwe would like to talk.');
 
